@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AuthLayout from '../../components/AuthLayout';
 
-interface FormState { name: string;surname:string; email: string; phone: string; licenceno:string;password: string; confirm: string; }
-interface Errors { name?: string;surname?:string; email?: string; phone?: string; licenceno?:string;password?: string; confirm?: string; api?: string; }
+interface FormState { name: string;surname:string; email: string; phone: string; licenceno:string; address:string; password: string; confirm: string; }
+interface Errors { name?: string;surname?:string; email?: string; phone?: string; licenceno?:string; address?:string;password?: string; confirm?: string; api?: string; }
 
 export default function DriverRegistration() {
   const navigate = useNavigate();
-  const [form, setForm] = useState<FormState>({ name: '',surname:'', email: '', phone: '', licenceno:'',password: '',confirm: '' });
+  const [form, setForm] = useState<FormState>({ name: '',surname:'', email: '', phone: '', licenceno:'',address:'',password: '',confirm: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -24,6 +24,7 @@ export default function DriverRegistration() {
     if (!form.email.trim() || !/^\S+@\S+\.\S+$/.test(form.email)) err.email = 'A valid email is required.';
     if (!form.phone.trim() || !/^\d{10}$/.test(form.phone.replace(/\D/g, ''))) err.phone = 'Enter a valid 10-digit phone number.';
     if (!form.licenceno.trim() || !/^[A-Z]{2}\d{2}[A-Z]{2}\d{4}$/.test(form.licenceno.replace(/\s+/g, '').toUpperCase())) err.licenceno = 'Enter a valid license number (e.g., AB12CD3456).';
+    if(!form.address.trim()) err.address = 'Address is required.';
     if (form.password.length < 6) err.password = 'Password must be at least 6 characters.';
     if (form.password !== form.confirm) err.confirm = 'Passwords do not match.';
     setErrors(err);
@@ -98,7 +99,7 @@ export default function DriverRegistration() {
             <label htmlFor="drv-surname" className="form-label">Surname</label>
             <input id="drv-surname" className={`form-input${errors.surname ? ' error' : ''}`} type="text"
               placeholder="Your Surname" value={form.surname} onChange={set('surname')}
-              autoComplete="name" aria-describedby={errors.surname ? 'drv-surname-err' : undefined}/>
+              autoComplete="surname" aria-describedby={errors.surname ? 'drv-surname-err' : undefined}/>
             {errors.surname && <span id="drv-surname-err" className="form-error" role="alert">{errors.surname}</span>}
           </div>
 
@@ -117,6 +118,15 @@ export default function DriverRegistration() {
               autoComplete="licenceno" aria-describedby={errors.licenceno ? 'drv-email-err' : undefined}/>
             {errors.licenceno && <span id="drv-licence-err" className="form-error" role="alert">{errors.licenceno}</span>}
           </div>
+
+          <div className="form-group">
+            <label htmlFor="drv-surname" className="form-label">Address</label>
+            <input id="drv-address" className={`form-input${errors.address ? ' error' : ''}`} type="text"
+              placeholder="Residential address" value={form.address} onChange={set('address')}
+              autoComplete="address" aria-describedby={errors.address ? 'drv-address-err' : undefined}/>
+            {errors.address && <span id="drv-address-err" className="form-error" role="alert">{errors.address}</span>}
+          </div>
+
           <div className="form-group">
             <label htmlFor="drv-phone" className="form-label">Phone Number</label>
             <input id="drv-phone" className={`form-input${errors.phone ? ' error' : ''}`} type="tel"
