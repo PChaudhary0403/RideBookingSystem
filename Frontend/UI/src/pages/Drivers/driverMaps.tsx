@@ -191,7 +191,7 @@ import type { DriverTripRequest } from "../../types/trip"
                 {/* Right - Logout */}
 
             </div>
-            <div style={{flex:1,height:"100vh",border:"5px solid #2563EB",borderRadius:"12px",overflow: "hidden",boxShadow: "0 4px 12px rgba(37, 99, 235, 0.2)"}}>
+            <div style={{flex:1,height:"100vh",borderRadius:"12px",overflow: "hidden",boxShadow: "0 4px 12px rgba(37, 99, 235, 0.2)"}}>
                 <DriverGoogleMap 
                 location={location} 
                 requests={requests}
