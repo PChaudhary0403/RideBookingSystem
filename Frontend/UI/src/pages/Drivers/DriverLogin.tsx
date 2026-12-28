@@ -34,10 +34,7 @@ export default function DriverLogin() {
       } else {
         if (data.id != null) {
           localStorage.setItem('driver_id', String(data.id));
-          console.log('Driver ID stored:', localStorage.getItem('driver_id'));  
           navigate('/driver/home');
-      } else {
-          console.error('Driver ID missing from API response:', data.id);
       }
       }
     } catch {
