@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AuthLayout from '../../components/AuthLayout';
 
-interface FormState { name: string; email: string; phone: string; licenceno:string;password: string; confirm: string; }
-interface Errors { name?: string; email?: string; phone?: string; licenceno?:string;password?: string; confirm?: string; api?: string; }
+interface FormState { name: string;surname:string; email: string; phone: string; licenceno:string;password: string; confirm: string; }
+interface Errors { name?: string;surname?:string; email?: string; phone?: string; licenceno?:string;password?: string; confirm?: string; api?: string; }
 
 export default function DriverRegistration() {
   const navigate = useNavigate();
-  const [form, setForm] = useState<FormState>({ name: '', email: '', phone: '', licenceno:'',password: '',confirm: '' });
+  const [form, setForm] = useState<FormState>({ name: '',surname:'', email: '', phone: '', licenceno:'',password: '',confirm: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -20,6 +20,7 @@ export default function DriverRegistration() {
   function validate(): boolean {
     const err: Errors = {};
     if (!form.name.trim())   err.name     = 'Full name is required.';
+    if (!form.surname.trim()) err.surname  = 'Surname is required.';
     if (!form.email.trim() || !/^\S+@\S+\.\S+$/.test(form.email)) err.email = 'A valid email is required.';
     if (!form.phone.trim() || !/^\d{10}$/.test(form.phone.replace(/\D/g, ''))) err.phone = 'Enter a valid 10-digit phone number.';
     if (!form.licenceno.trim() || !/^[A-Z]{2}\d{2}[A-Z]{2}\d{4}$/.test(form.licenceno.replace(/\s+/g, '').toUpperCase())) err.licenceno = 'Enter a valid license number (e.g., AB12CD3456).';
@@ -86,11 +87,19 @@ export default function DriverRegistration() {
           )}
 
           <div className="form-group">
-            <label htmlFor="drv-name" className="form-label">Full Name</label>
+            <label htmlFor="drv-name" className="form-label">Name</label>
             <input id="drv-name" className={`form-input${errors.name ? ' error' : ''}`} type="text"
               placeholder="Your full name" value={form.name} onChange={set('name')}
               autoComplete="name" aria-describedby={errors.name ? 'drv-name-err' : undefined}/>
             {errors.name && <span id="drv-name-err" className="form-error" role="alert">{errors.name}</span>}
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="drv-surname" className="form-label">Surname</label>
+            <input id="drv-surname" className={`form-input${errors.surname ? ' error' : ''}`} type="text"
+              placeholder="Your Surname" value={form.surname} onChange={set('surname')}
+              autoComplete="name" aria-describedby={errors.surname ? 'drv-surname-err' : undefined}/>
+            {errors.surname && <span id="drv-surname-err" className="form-error" role="alert">{errors.surname}</span>}
           </div>
 
           <div className="form-group">
