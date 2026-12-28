@@ -48,6 +48,7 @@ export default function DriverRegistration() {
       } else {
         setSuccess(true);
         setTimeout(() => navigate('/driver/login'), 1800);
+        localStorage.setItem('driver_id', data.driverID);
       }
     } catch {
       setErrors({ api: 'Network error. Please check your connection.' });
