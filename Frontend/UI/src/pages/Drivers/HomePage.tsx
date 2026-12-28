@@ -96,7 +96,7 @@ export default function DriverHomePage() {
             <span>RideBook <span style={{ color: 'var(--accent-500)', fontWeight: 700 }}>Driver</span></span>
           </div>
           <div className="driver-home__topbar-right">
-            <div className="driver-home__id-badge">Driver #{driverId}</div>
+            <div className="driver-home__id-badge">Driver:#{driverId}</div>
             <button className="btn btn-ghost btn-sm" onClick={handleLogout} aria-label="Sign out">
               <IconLogout /> Sign Out
             </button>
