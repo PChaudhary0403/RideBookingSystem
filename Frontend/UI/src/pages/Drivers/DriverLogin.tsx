@@ -36,10 +36,10 @@ export default function DriverLogin() {
         if (data.rider.id != null) {
           localStorage.setItem('driver_id', String(data.rider.id));
           console.log('Driver ID stored:', localStorage.getItem('driver_id'));
+          navigate('/driver/home');
       } else {
           console.error('Driver ID missing from API response:', data.rider.id);
       }
-        navigate('/driver/home');
       }
     } catch {
       setErrors({ api: 'Network error. Please check your connection.' });
