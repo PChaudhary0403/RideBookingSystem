@@ -49,6 +49,7 @@ export default function DriverRegistration() {
         setSuccess(true);
         setTimeout(() => navigate('/driver/login'), 1800);
         localStorage.setItem('driver_id', data.driverID);
+        console.log('Driver ID stored in localStorage:', data.driverID);
       }
     } catch {
       setErrors({ api: 'Network error. Please check your connection.' });

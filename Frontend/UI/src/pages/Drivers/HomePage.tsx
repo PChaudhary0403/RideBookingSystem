@@ -34,6 +34,7 @@ const IconLogout = () => (
 export default function DriverHomePage() {
   const navigate = useNavigate();
   const driverId = localStorage.getItem('driver_id');
+  console.log('Driver ID from localStorage:', driverId);
 
   async function handleLogout() {
     try {
