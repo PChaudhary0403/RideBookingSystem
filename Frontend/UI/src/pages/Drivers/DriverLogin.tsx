@@ -29,16 +29,15 @@ export default function DriverLogin() {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
-      console.log(data)
       if (!res.ok) {
         setErrors({ api: data.detail || 'Invalid email or password.' });
       } else {
-        if (data.rider.id != null) {
-          localStorage.setItem('driver_id', String(data.rider.id));
-          console.log('Driver ID stored:', localStorage.getItem('driver_id'));
+        if (data.id != null) {
+          localStorage.setItem('driver_id', String(data.id));
+          console.log('Driver ID stored:', localStorage.getItem('driver_id'));  
           navigate('/driver/home');
       } else {
-          console.error('Driver ID missing from API response:', data.rider.id);
+          console.error('Driver ID missing from API response:', data.id);
       }
       }
     } catch {
