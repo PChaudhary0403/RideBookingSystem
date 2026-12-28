@@ -56,7 +56,7 @@ def register_driver(driver: DriverCreate):
         driver.licenceno
     )
     return {
-        "driverID": rider.id,
+        "driver": rider.id,
         "status": True,
         "message": "Driver Registered Successfully!"
     }
