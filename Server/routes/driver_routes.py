@@ -70,9 +70,9 @@ def login(driver: DriverLogin, response: Response):
     )
     if not result["success"]:
         if result["error"] == "USER_NOT_FOUND":
-            return {"message": "No driver found"}
+            raise HTTPException(status_code=401, detail="Invalid credentials")
         if result["error"] == "INVALID_PASSWORD":
-            return {"message": "Invalid password"}
+            raise HTTPException(status_code=401, detail="Invalid credentials")
     rider = result["rider"]
     token = jwt.encode(
         {
