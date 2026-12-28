@@ -19,7 +19,6 @@ const buttonStyle = {
         latitude:number;
         longitude:number;
     }|null>(null);
-    const[logoutstatus,setLogout]=useState(false)
     const navigate=useNavigate()
     const role=localStorage.getItem("role")
     console.log(role)
@@ -68,29 +67,29 @@ const buttonStyle = {
     useEffect(()=>{
         get_requests()
     },[])
-    async function logout(){
-        const url=role=="driver"?`${import.meta.env.VITE_API_URL}/drivers/logout`:`${import.meta.env.VITE_API_URL}/users/logout`
-        console.log(url)
-        const response=await fetch(url,{
-            method:"POST",
-            credentials:"include"
-        })
-        const data=await response.json()
-        if(data.status===true){
-            setLogout(true)
-        }
-    }
-    function Switch_to_vehicle(){
-        navigate("/vehicle/register")
-      }
-    function display_vehicles(){
-        navigate("/driver/vehicles")
-    }
-    useEffect(()=>{
-        if(logoutstatus===true){
-            navigate('/')
-        }
-    },[logoutstatus,navigate])
+    // async function logout(){
+    //     const url=role=="driver"?`${import.meta.env.VITE_API_URL}/drivers/logout`:`${import.meta.env.VITE_API_URL}/users/logout`
+    //     console.log(url)
+    //     const response=await fetch(url,{
+    //         method:"POST",
+    //         credentials:"include"
+    //     })
+    //     const data=await response.json()
+    //     if(data.status===true){
+    //         setLogout(true)
+    //     }
+    // }
+    // function Switch_to_vehicle(){
+    //     navigate("/vehicle/register")
+    //   }
+    // function display_vehicles(){
+    //     navigate("/driver/vehicles")
+    // }
+    // useEffect(()=>{
+    //     if(logoutstatus===true){
+    //         navigate('/')
+    //     }
+    // },[logoutstatus,navigate])
 
     const [driver_id, setDriverId] = useState<number | null>(null);
     const [call,setCall]=useState(false)
@@ -198,15 +197,6 @@ const buttonStyle = {
                                 border: "1px solid #E5E7EB"
                             }}
                         >
-                            <button style={menuItemStyle} onClick={Switch_to_vehicle}>
-                                Register Vehicles(if any)
-                            </button>
-                            <button style={menuItemStyle} onClick={display_vehicles}>
-                                Display your vehicles
-                            </button>
-                            <button style={menuItemStyle}>
-                                Transactions
-                            </button>
 
                             <button style={menuItemStyle}>
                                 Trip History
@@ -235,12 +225,6 @@ const buttonStyle = {
 
 
                 {/* Right - Logout */}
-                <button
-                    style={buttonStyle}
-                    onClick={logout}
-                >
-                    Logout
-                </button>
 
             </div>
             <div style={{flex:1,height:"100vh",border:"5px solid #2563EB",borderRadius:"12px",overflow: "hidden",boxShadow: "0 4px 12px rgba(37, 99, 235, 0.2)"}}>
