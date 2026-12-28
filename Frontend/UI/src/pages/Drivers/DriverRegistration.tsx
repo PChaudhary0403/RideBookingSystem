@@ -6,7 +6,6 @@ interface FormState { name: string;surname:string; email: string; phone: string;
 interface Errors { name?: string;surname?:string; email?: string; phone?: string; licenceno?:string; address?:string;password?: string; confirm?: string; api?: string; }
 
 export default function DriverRegistration() {
-  console.log("I can see you....");
   const navigate = useNavigate();
   const [form, setForm] = useState<FormState>({ name: '',surname:'', email: '', phone: '', licenceno:'',address:'',password: '',confirm: '' });
   const [errors, setErrors] = useState<Errors>({});
@@ -49,12 +48,6 @@ export default function DriverRegistration() {
       } else {
         setSuccess(true);
         setTimeout(() => navigate('/driver/login'), 1800);
-        if (data.driverID != null) {
-          localStorage.setItem('driver_id', String(data.driverID));
-          console.log('Driver ID stored:', localStorage.getItem('driver_id'));
-      } else {
-          console.error('Driver ID missing from API response:', data);
-      }
       }
     } catch {
       setErrors({ api: 'Network error. Please check your connection.' });

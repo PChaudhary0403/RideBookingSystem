@@ -32,7 +32,12 @@ export default function DriverLogin() {
       if (!res.ok) {
         setErrors({ api: data.detail || 'Invalid email or password.' });
       } else {
-        if (data.id) localStorage.setItem('driver_id', String(data.id));
+        if (data.driverID != null) {
+          localStorage.setItem('driver_id', String(data.driverID));
+          console.log('Driver ID stored:', localStorage.getItem('driver_id'));
+      } else {
+          console.error('Driver ID missing from API response:', data);
+      }
         navigate('/driver/home');
       }
     } catch {
