@@ -40,7 +40,7 @@ export default function DriverRegistration() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ name: form.name,surname:form.surname, email: form.email, phone: form.phone,licenceno:form.licenceno, password: form.password }),
+        body: JSON.stringify({ name: form.name,surname:form.surname, email: form.email, phone: form.phone, licenceno:form.licenceno, address:form.address, password: form.password }),
       });
       const data = await res.json();
       if (!res.ok) {
