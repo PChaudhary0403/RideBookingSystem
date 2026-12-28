@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AuthLayout from '../../components/AuthLayout';
 
-interface FormState { name: string; email: string; phone: string; password: string; confirm: string; }
-interface Errors { name?: string; email?: string; phone?: string; password?: string; confirm?: string; api?: string; }
+interface FormState { name: string; email: string; phone: string; licenceno:string;password: string; confirm: string; }
+interface Errors { name?: string; email?: string; phone?: string; licenceno?:string;password?: string; confirm?: string; api?: string; }
 
 export default function DriverRegistration() {
   const navigate = useNavigate();
-  const [form, setForm] = useState<FormState>({ name: '', email: '', phone: '', password: '', confirm: '' });
+  const [form, setForm] = useState<FormState>({ name: '', email: '', phone: '', licenceno:'',password: '',confirm: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -22,6 +22,7 @@ export default function DriverRegistration() {
     if (!form.name.trim())   err.name     = 'Full name is required.';
     if (!form.email.trim() || !/^\S+@\S+\.\S+$/.test(form.email)) err.email = 'A valid email is required.';
     if (!form.phone.trim() || !/^\d{10}$/.test(form.phone.replace(/\D/g, ''))) err.phone = 'Enter a valid 10-digit phone number.';
+    if (!form.licenceno.trim() || !/^[A-Z]{2}\d{2}[A-Z]{2}\d{4}$/.test(form.licenceno.replace(/\s+/g, '').toUpperCase())) err.licenceno = 'Enter a valid license number (e.g., AB12CD3456).';
     if (form.password.length < 6) err.password = 'Password must be at least 6 characters.';
     if (form.password !== form.confirm) err.confirm = 'Passwords do not match.';
     setErrors(err);
@@ -37,7 +38,7 @@ export default function DriverRegistration() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ name: form.name, email: form.email, phone: form.phone, password: form.password }),
+        body: JSON.stringify({ name: form.name, email: form.email, phone: form.phone,licenceno:form.licenceno, password: form.password }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -100,6 +101,13 @@ export default function DriverRegistration() {
             {errors.email && <span id="drv-email-err" className="form-error" role="alert">{errors.email}</span>}
           </div>
 
+          <div className="form-group">
+            <label htmlFor="drv-licence" className="form-label">Licence no</label>
+            <input id="drv-licence" className={`form-input${errors.licenceno ? ' error' : ''}`} type="email"
+              placeholder="MH02AA4444" value={form.licenceno} onChange={set('licenceno')}
+              autoComplete="licenceno" aria-describedby={errors.licenceno ? 'drv-email-err' : undefined}/>
+            {errors.licenceno && <span id="drv-licence-err" className="form-error" role="alert">{errors.licenceno}</span>}
+          </div>
           <div className="form-group">
             <label htmlFor="drv-phone" className="form-label">Phone Number</label>
             <input id="drv-phone" className={`form-input${errors.phone ? ' error' : ''}`} type="tel"
